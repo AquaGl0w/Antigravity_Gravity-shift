@@ -1,0 +1,9 @@
+# テキストファイルの改行コードをLFに統一（Windows/Mac/Linux間の差異を吸収）
+* text=auto eol=lf
+
+# バイナリファイルは変換しない
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.webp binary
