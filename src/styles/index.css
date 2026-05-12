@@ -1,0 +1,528 @@
+/* ============================================
+   Gravity Shift - メインスタイルシート
+   ネオン/サイバーパンクテーマのUI
+   ============================================ */
+
+/* --- CSS変数（デザイントークン） --- */
+:root {
+  --color-bg: #0a0a1a;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-purple: #9933ff;
+  --color-gold: #ffcc00;
+  --color-green: #00ff66;
+  --color-white: #eeeeff;
+  --color-dark: #12122a;
+  --color-overlay: rgba(5, 5, 20, 0.85);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --glow-cyan: 0 0 10px #00ffff, 0 0 30px #00ffff44;
+  --glow-magenta: 0 0 10px #ff00ff, 0 0 30px #ff00ff44;
+}
+
+/* --- 演出用フラッシュオーバーレイ --- */
+#flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9999;
+  transition: opacity 0.1s ease-out;
+}
+
+#flash-overlay.flash-clear {
+  background: radial-gradient(ellipse at center, rgba(255,255,200,0.9) 0%, rgba(255,204,0,0.4) 60%, transparent 100%);
+  opacity: 1;
+  animation: flashFadeOut 0.8s ease-out forwards;
+}
+
+#flash-overlay.flash-death {
+  background: radial-gradient(ellipse at center, rgba(255,0,0,0.7) 0%, rgba(255,0,50,0.3) 50%, transparent 100%);
+  opacity: 1;
+  animation: flashFadeOut 0.5s ease-out forwards;
+}
+
+@keyframes flashFadeOut {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --- リセット --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-white);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+/* --- ゲームコンテナ --- */
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- UIオーバーレイ --- */
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- 画面共通 --- */
+.screen {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.overlay {
+  background: var(--color-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* --- タイトル画面 --- */
+.title-content {
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+.title-text {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--color-white);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 0.1em;
+}
+
+.title-accent {
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.title-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: var(--color-cyan);
+  margin-top: 0.5em;
+  opacity: 0.8;
+  letter-spacing: 0.3em;
+}
+
+/* --- 画面タイトル --- */
+.screen-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+  margin-bottom: 1.5em;
+  letter-spacing: 0.1em;
+}
+
+.clear-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 900;
+  color: var(--color-gold);
+  text-shadow: 0 0 10px #ffcc00, 0 0 30px #ffcc0044;
+  margin-bottom: 0.5em;
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+.gameover-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 900;
+  color: var(--color-magenta);
+  text-shadow: var(--glow-magenta);
+  margin-bottom: 0.5em;
+}
+
+.result-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-white);
+  margin-bottom: 1.5em;
+  opacity: 0.9;
+}
+
+.overlay-content {
+  text-align: center;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* --- ボタン共通 --- */
+.btn-primary, .btn-secondary {
+  display: block;
+  width: 220px;
+  margin: 0.5em auto;
+  padding: 0.8em 1.5em;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  pointer-events: auto;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-purple));
+  color: var(--color-dark);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.btn-primary:hover, .btn-primary:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+}
+
+.btn-primary.pulse {
+  animation: pulseBtn 2s ease-in-out infinite;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-cyan);
+  border: 2px solid var(--color-cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.15);
+}
+
+.btn-secondary:hover, .btn-secondary:active {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+/* --- ボリュームコントロール --- */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 1.5em;
+  padding: 0.8em 1.2em;
+  background: rgba(0, 20, 40, 0.7);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  pointer-events: auto;
+}
+
+.volume-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--color-cyan);
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.volume-value {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-white);
+  min-width: 3em;
+  text-align: right;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: var(--color-white);
+  font-size: 1.2rem;
+  padding: 0.3em 0.6em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+/* --- ステージ選択 --- */
+#stage-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center;
+  margin-bottom: 1.5em;
+  max-width: 600px;
+}
+
+.stage-card {
+  width: 160px;
+  padding: 1.2em 1em;
+  background: rgba(0, 20, 40, 0.85);
+  border: 2px solid var(--color-cyan);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.15);
+}
+
+.stage-card:hover {
+  border-color: var(--color-cyan);
+  background: rgba(0, 40, 60, 0.95);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 25px rgba(0, 255, 255, 0.4);
+}
+
+.stage-card.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stage-card.locked:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  transform: none;
+  box-shadow: none;
+}
+
+.stage-card-number {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.stage-card-name {
+  font-size: 0.85rem;
+  margin-top: 0.3em;
+  color: var(--color-white);
+  opacity: 0.9;
+}
+
+/* --- HUD --- */
+#hud {
+  pointer-events: none;
+}
+
+#hud.active {
+  display: block;
+}
+
+#hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  pointer-events: auto;
+}
+
+#hud-stage {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+#hud-timer {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+/* --- タッチ操作ボタン --- */
+#touch-controls {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+#touch-controls.active {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+#touch-left, #touch-right {
+  display: flex;
+  gap: 16px;
+}
+
+.touch-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.12s ease-out;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.touch-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(0.9);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.touch-action {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.touch-action:active {
+  background: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.5);
+}
+
+.touch-gravity {
+  border-color: var(--color-magenta);
+  color: var(--color-magenta);
+  width: 84px;
+  height: 84px;
+  font-size: 0.7rem;
+}
+
+.touch-gravity:active {
+  background: rgba(255, 0, 255, 0.25);
+  box-shadow: 0 0 24px rgba(255, 0, 255, 0.5);
+}
+
+/* --- アニメーション --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.6); }
+}
+
+/* --- レスポンシブ --- */
+@media (max-width: 600px) {
+  .btn-primary, .btn-secondary {
+    width: 180px;
+    font-size: 0.95rem;
+    padding: 0.7em 1em;
+  }
+
+  .stage-card {
+    width: 130px;
+    padding: 1em 0.8em;
+  }
+
+  #touch-controls {
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #touch-left, #touch-right {
+    gap: 12px;
+  }
+
+  .touch-btn {
+    width: 64px;
+    height: 64px;
+    font-size: 0.65rem;
+  }
+
+  .touch-gravity {
+    width: 72px;
+    height: 72px;
+  }
+}

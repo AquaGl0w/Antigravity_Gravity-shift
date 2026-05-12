@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Gravity Shift - 重力反転3Dアクションゲーム。重力を操り、ネオンの世界を駆け抜けろ。">
+  <title>Gravity Shift</title>
+  <link rel="stylesheet" href="src/styles/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 演出用フラッシュオーバーレイ -->
+    <div id="flash-overlay"></div>
+
+    <!-- UIオーバーレイ -->
+    <div id="ui-overlay">
+
+      <!-- タイトル画面 -->
+      <div id="title-screen" class="screen active">
+        <div class="title-content">
+          <h1 class="title-text">GRAVITY<br><span class="title-accent">SHIFT</span></h1>
+          <p class="title-subtitle">重力を操り、世界を超えろ</p>
+          <button id="btn-start" class="btn-primary pulse">START</button>
+        </div>
+      </div>
+
+      <!-- ステージ選択画面 -->
+      <div id="stage-select" class="screen">
+        <h2 class="screen-title">STAGE SELECT</h2>
+        <div id="stage-list"></div>
+        <button id="btn-back-title" class="btn-secondary">BACK</button>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="screen">
+        <div id="hud-top">
+          <span id="hud-stage">STAGE 1</span>
+          <span id="hud-timer">00:00.0</span>
+          <button id="btn-pause" class="btn-icon">⏸</button>
+        </div>
+      </div>
+
+      <!-- ポーズメニュー -->
+      <div id="pause-menu" class="screen overlay">
+        <div class="overlay-content">
+          <h2 class="screen-title">PAUSED</h2>
+          <div class="volume-control">
+            <label class="volume-label" for="volume-slider">🔊 VOLUME</label>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="30">
+            <span id="volume-value" class="volume-value">30%</span>
+          </div>
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+          <button id="btn-quit" class="btn-secondary">QUIT</button>
+        </div>
+      </div>
+
+      <!-- ステージクリア -->
+      <div id="clear-screen" class="screen overlay">
+        <div class="overlay-content">
+          <h2 class="clear-title">STAGE CLEAR!</h2>
+          <p id="clear-time" class="result-text">TIME: 00:00.0</p>
+          <button id="btn-next-stage" class="btn-primary">NEXT STAGE</button>
+          <button id="btn-clear-select" class="btn-secondary">STAGE SELECT</button>
+        </div>
+      </div>
+
+      <!-- ゲームオーバー -->
+      <div id="gameover-screen" class="screen overlay">
+        <div class="overlay-content">
+          <h2 class="gameover-title">GAME OVER</h2>
+          <button id="btn-retry" class="btn-primary">RETRY</button>
+          <button id="btn-gameover-select" class="btn-secondary">STAGE SELECT</button>
+        </div>
+      </div>
+
+      <!-- タッチ操作ボタン -->
+      <div id="touch-controls">
+        <div id="touch-left">
+          <button id="btn-move-left" class="touch-btn">◀</button>
+          <button id="btn-move-right" class="touch-btn">▶</button>
+        </div>
+        <div id="touch-right">
+          <button id="btn-jump" class="touch-btn touch-action">JUMP</button>
+          <button id="btn-gravity" class="touch-btn touch-gravity">FLIP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
